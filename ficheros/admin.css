@@ -194,6 +194,8 @@
 }
 
 #resultados_busqueda {
+    display: flex;
+    flex-direction: column;
     position: absolute;
     top: 100%;
     left: 0;
@@ -204,8 +206,6 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     z-index: 100;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
 #resultados_busqueda:empty {
@@ -793,15 +793,16 @@
     box-shadow: none;
 }
 
-   /******************************REGISTRO ALUMNO**********************************/
+/******************************REGISTRO ALUMNO**********************************/
 
-#formulario1, #formulario2 {
+#formulario1,
+#formulario2 {
     background-color: white;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 35px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    max-width: 900px; 
+    max-width: 900px;
     margin: 20px auto;
     box-sizing: border-box;
 }
@@ -877,8 +878,8 @@
     color: #475569;
 }
 
-.elinput, 
-#formulario1 input[type="date"], 
+.elinput,
+#formulario1 input[type="date"],
 #formulario1 input[type="number"],
 #formulario2 input[type="text"] {
     width: 100%;
@@ -892,8 +893,8 @@
     box-sizing: border-box;
 }
 
-.elinput:focus, 
-#formulario1 input[type="date"]:focus, 
+.elinput:focus,
+#formulario1 input[type="date"]:focus,
 #formulario1 input[type="number"]:focus,
 #formulario2 input[type="text"]:focus {
     border-color: #1a56b6;
@@ -979,8 +980,8 @@
         flex-direction: column;
         gap: 20px;
     }
-    
-    .tarjeta-resumen-alumno, 
+
+    .tarjeta-resumen-alumno,
     .tarjeta-acciones-admin {
         width: 100%;
     }
@@ -993,13 +994,13 @@
     #tarjetas-opciones-admin {
         flex-wrap: wrap;
     }
-    
+
     .tarjeta-opcion {
         flex: 1 1 calc(50% - 20px);
         min-width: 200px;
     }
 
-     .tabla-estilo-general,
+    .tabla-estilo-general,
     .tabla-estilo-general thead,
     .tabla-estilo-general tbody,
     .tabla-estilo-general th,
@@ -1139,7 +1140,7 @@
         flex-direction: column;
         gap: 25px;
     }
-    
+
     .fila-form-doble {
         flex-direction: column;
         gap: 20px;

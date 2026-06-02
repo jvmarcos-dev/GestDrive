@@ -37,7 +37,7 @@
                 <div class="form-group">
                     <label class="titulo" for="email">Email <span class="req">*</span></label>
                     <input class="elinput" id="email" name="email" type="email" minlength="1" maxlength="100" required
-                        placeholder="Ej: jm7023333@gmail.com">
+                        placeholder="Ej: jvma@gmail.com">
                 </div>
                 <div class="form-group">
                     <label class="titulo" for="telefono">Teléfono <span class="req">*</span></label>

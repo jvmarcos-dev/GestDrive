@@ -1,6 +1,32 @@
 DELIMITER //
 CREATE PROCEDURE generar_clases(OUT v_salida INT)
 BEGIN
+/*
+   Este procedimiento tiene el objetivo de generar datos 
+   que aún no existen en la base de datos (horarios futuros). 
+   
+   Como es algo que no existe en la base de datos, he decidido usar un cursor simple y
+   crear las clases utilizando 3 bucles anidados:
+
+   1. BUCLE 'profesores': 
+    Recorre la lista de profesores extraída por el cursor, uno por uno.
+
+   2. BUCLE 'dias_semana': 
+    Para el profesor actual, itera 5 veces simulando los días laborables 
+    (de lunes a viernes de la semana próxima).
+
+   3. BUCLE 'horas_clases': 
+    Para el día actual, itera 8 veces para generar las horas exactas de clase 
+    (4 horas de mañana desde las 09:00 y 4 horas de tarde desde las 16:00).
+      
+   Al final del último bucle compruebo si ese hueco ya existe en la 
+   tabla y, si no, hago el INSERT.
+
+   En resumen y para que se entienda la lógica, el primer bucle selecciona un profesor, el segundo un dia 
+   y el tercero todas las horas e inserta las clases. 
+   Una vez hecho esto vuelve al bucle de los dias, selecciona otro dia y le crea sus clases correspondientes, repitiendolo cada dia. 
+   Cuando ha terminado vuelve y selecciona otro profesor, asi con todos los profesores uno por uno.
+   */
         -- Declaración de variables
         DECLARE v_proximo_lunes DATE;
         DECLARE v_profesor_id INT;
@@ -14,7 +40,7 @@ BEGIN
         -- Esto siempre hace falta
 		DECLARE hecho BOOLEAN;
 
-        -- (1) Definición del cursor
+        -- Definición del cursor
         DECLARE cursor_profesores CURSOR FOR 
 				SELECT USUARIOS.id FROM usuarios
                 WHERE USUARIOS.tipo='profesor';
@@ -29,10 +55,11 @@ BEGIN
         -- Si hoy es Domingo (WEEKDAY = 6): 7 - 6 = 1. Súmale 1 día y llegas al lunes.
         SET v_proximo_lunes = DATE_ADD(CURDATE(), INTERVAL (7 - WEEKDAY(CURDATE())) DAY);
 
-        -- (2) Apertura del cursor
+        -- Apertura del cursor
+
         OPEN cursor_profesores;
 
-        -- (3) Bucle de lectura del Cursor
+        -- Bucle de lectura del Cursor
         profesores:
         LOOP
                 -- Obtenemos la primera fila en la variables correspondientes
@@ -63,7 +90,7 @@ BEGIN
                         IF la_hora > 7 THEN
                             LEAVE horas_clases;
                         END IF;
-
+                        -- genera 4 clases
                         IF la_hora < 4 THEN
                             -- Mañanas: Empieza a las 09:00 (9 + 0 = 9:00, 9 + 1 = 10:00...)
                             -- La funcion maketime sirve para crear una hora a partir de horas, minutos y segundos.

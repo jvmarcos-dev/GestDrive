@@ -20,14 +20,22 @@ function capitalizar(texto) {
     //compruebo que haya texto ya que en la mayoría de casos llamo a esta funcion
     //despues de recuperar algo del servidor y puede ser que no haya nada.
     if (!texto) return "";
+    //coge el primer caracter de la cadena para convertirlo a mayusculas, despues lo concatena al resto del texto
     return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/*Muestra la fecha pasada por parametro en 3 partes:
+el nombre del día de la semana, el número del día y la hora exacta.*/
 function obtenerPartesFecha(fechaString) {
     let fecha = new Date(fechaString);
-    let diaSemana = fecha.toLocaleDateString('es-ES', { weekday: 'long' });
+    let diaSemana = fecha.toLocaleDateString('es-ES', {
+        weekday: 'long'
+    });
     let dia = fecha.getDate();
-    let hora = fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    let hora = fecha.toLocaleTimeString('es-ES', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
     return {
         diaSemana: diaSemana,
         dia: dia,
@@ -39,19 +47,21 @@ function obtenerPartesFecha(fechaString) {
 function mostrarCargaBoton(idBoton, oscura = false) {
     let boton = document.getElementById(idBoton);
     if (!boton) return;
-    
+
     if (!boton.hasAttribute('data-html-original')) {
         boton.setAttribute('data-html-original', boton.innerHTML);
     }
     boton.disabled = true;
+    //en caso de que le pase true guarda la clase en la variable, en caso contrario no le añade la clase
     let claseOscura = oscura ? 'class="estrella-oscura"' : '';
     boton.innerHTML = '<img id="estrella" ' + claseOscura + ' src="imagenes/estrella2.svg" style="display:block; margin: 0 auto; width:45px" />';
 }
 
+//sirve para ocultar la estrella o volver a mostrar el contenido original
 function ocultarCargaBoton(idBoton, textoOpcional = null) {
     let boton = document.getElementById(idBoton);
     if (!boton) return;
-    
+
     boton.disabled = false;
     if (textoOpcional) {
         boton.innerHTML = textoOpcional;
@@ -95,9 +105,10 @@ function pintarEstadoHistorial(fila, estado, estadoFormateado, idReserva, esAdmi
     }
 }
 
-
+//paso por parametro la fila y un array con lo que quiero que ponga
 function crearCabecerasTabla(fila, cabeceras) {
     cabeceras.forEach(texto => {
+        //para cada fila creo un th al que le meto el texto correspondiente
         let th = document.createElement('th');
         th.innerHTML = "<b>" + texto + "</b>";
         fila.appendChild(th);
@@ -107,6 +118,9 @@ function crearCabecerasTabla(fila, cabeceras) {
 //Esta funcion se encarga de activar el item del sidebar que corresponde al indice que se le pasa como parametro. 
 //Por ejemplo, si quiero que el primer item del sidebar esté activo, le paso el indice 0.
 function activarItemSidebar(indice) {
+    //guardo todos los items en una variable.
+    //si el item pasado por parametro existe y no contiene la clase activo que da el estilo que quiero ponerle
+    //elimino activo a todos los items de la sidebar (para no tener que comprobar quien lo tenia) y se lo pongo solo a este
     let items = document.querySelectorAll('.item-sidebar');
     if (items[indice] && !items[indice].classList.contains('activo')) {
         items.forEach(item => item.classList.remove('activo'));
@@ -119,35 +133,37 @@ function activarItemSidebar(indice) {
 // ============================================================
 
 function inicio() {
-    $("#lacaja").load("vistas/general.html", function(){
+    $("#lacaja").load("vistas/general.html", function () {
         botonLogin();
     });
 }
 
-function botonLogin(){
+//cambia en el header de la pagina principal el boton de login por uno que pone que ya has iniciado sesion
+//mostrando asi panel de x
+function botonLogin() {
     $.post("php/login/comprobar_sesion.php", function (datos) {
-            let boton = document.getElementById("btn-acceso");
-            if (!boton) return;
+        let boton = document.getElementById("btn-acceso");
+        if (!boton) return;
 
-            let respuesta = datos.trim();
+        let respuesta = datos.trim();
 
-            if (respuesta != 0) {
-                if (respuesta == "alumno") {
-                    $.post("php/alumno/datos_alumno.php", {}, function (info) {
-                        if (info.nombre) {
-                            let nombreLimpio = info.nombre.toUpperCase();
-                            boton.innerHTML = `<i class="fas fa-user-circle" style="margin-right: 8px;"></i> PANEL DE ` + nombreLimpio ;
-                            boton.style.backgroundColor = "#10b981";
-                            boton.style.boxShadow = "0 4px 6px -1px rgba(16, 185, 129, 0.25)";
-                        }
-                    });
-                } else if (respuesta == "admin") {
-                    boton.innerHTML = `<i class="fas fa-user-shield" style="margin-right: 8px;"></i> PANEL ADMIN`;
-                    boton.style.backgroundColor = "#1e293b";
-                    boton.style.boxShadow = "0 4px 6px -1px rgba(30, 41, 59, 0.25)";
-                }
+        if (respuesta != 0) {
+            if (respuesta == "alumno") {
+                $.post("php/alumno/datos_alumno.php", {}, function (info) {
+                    if (info.nombre) {
+                        let nombreLimpio = info.nombre.toUpperCase();
+                        boton.innerHTML = `<i class="fas fa-user-circle" style="margin-right: 8px;"></i> PANEL DE ` + nombreLimpio;
+                        boton.style.backgroundColor = "#10b981";
+                        boton.style.boxShadow = "0 4px 6px -1px rgba(16, 185, 129, 0.25)";
+                    }
+                });
+            } else if (respuesta == "admin") {
+                boton.innerHTML = `<i class="fas fa-user-shield" style="margin-right: 8px;"></i> PANEL ADMIN`;
+                boton.style.backgroundColor = "#1e293b";
+                boton.style.boxShadow = "0 4px 6px -1px rgba(30, 41, 59, 0.25)";
             }
-        });
+        }
+    });
 }
 
 
@@ -164,7 +180,7 @@ function cargarPanel() {
         } else {
             tipoUsuario = datos.trim();
 
-            if(tipoUsuario=="profesor"){
+            if (tipoUsuario == "profesor") {
                 mostrarNotificacionGlobal("Acceso restringido", "El panel de acceso para el profesor no está disponible.", "info");
                 return;
             }
@@ -228,10 +244,10 @@ function llegadaDatos1(datos) {
 
     if (datos.usuario_tipo) {
         tipoUsuario = datos.usuario_tipo.trim();
-        if(tipoUsuario=="profesor"){
-                mostrarNotificacionGlobal("Acceso restringido", "El panel de acceso para el profesor no está disponible.", "info");
-                return;
-            }
+        if (tipoUsuario == "profesor") {
+            mostrarNotificacionGlobal("Acceso restringido", "El panel de acceso para el profesor no está disponible.", "info");
+            return;
+        }
         //cargo la vista correspondiente con su onload correspondiente.
         $("#lacaja").load("vistas/" + datos.usuario_tipo + "/dashboard.php", function () {
             window["inicio_" + datos.usuario_tipo]();
@@ -443,6 +459,7 @@ function pintoClases(filtroSeleccionado) {
         //por ejemplo si carlos tiene clases el lunes y marta tambien, primero genero las clases de carlos
         //y pongo arriba lunes y después genero las clases de marta. Como el lunes ya está creado, no lo hago de nuevo
         //y por tanto ignoro este if. Cuando llegue al martes, crearé un nuevo div
+        //esto funciona ya que el array que envia PHP viene ordenado cronologicamente
         if (diaActual != diaAnterior) {
             //guardo el nuevo dia
             diaAnterior = diaActual;
@@ -547,7 +564,7 @@ function datosHistorial(datos) {
         }
     } else {
         contenedorHistorial.classList.add("historial-vacio");
-        
+
         table.style.display = "none";
         document.getElementById('info-alumno-historial').innerHTML = "Aún no has realizado ninguna práctica con nosotros.";
         document.getElementById('no-clases').innerHTML =
@@ -699,6 +716,7 @@ function reservarClase(datos, elBoton) {
         elBoton.innerHTML = `<label>Reservada</label>`;
         elBoton.disabled = true;
 
+        //le resto 1 de forma dinamica a la label, asi no tengo que volver a preguntar a la BBDD
         if (tipoUsuario == "alumno") {
             let labelSaldo = document.getElementById('saldo_alumno');
             if (labelSaldo) labelSaldo.innerText = parseInt(labelSaldo.innerText) - 1;
@@ -755,22 +773,62 @@ function cancelar(idReserva, idBoton) {
 
 function cancelarClase(datos, idBoton) {
     let boton = document.getElementById(idBoton);
-    if (datos == 1 || datos == 2) {
-        if (datos == 1) {
-            mostrarNotificacionGlobal("Operación exitosa", "La clase ha sido cancelada correctamente.", "exito");
-        } else if (datos == 2) {
-            mostrarNotificacionGlobal("Cancelación tardía", "La clase ha sido cancelada, pero al realizarse fuera del plazo permitido, tu saldo no será devuelto.", "info");
-        }
+    let respuesta = datos.trim();
+
+    if (respuesta == 1 || respuesta == 2) {
         if (boton) {
-            //El botón está en una celda (td). El padre del botón es el td.
-            let celdaBoton = boton.parentElement;
-            //El hermano anterior de esa celda es la celda de "Estado"
-            let celdaEstado = celdaBoton.previousElementSibling;
-            celdaEstado.classList.add("estado-cancelada-tiempo")
-            boton.disabled = true;
+            //Sube del botón al <td>, y del <td> al <tr>
+            let fila = boton.parentElement.parentElement;
+
+            //extraemos los textos de las celdas que no van a cambiar
+            let fecha = fila.cells[0].innerHTML;
+            let hora = fila.cells[1].innerHTML;
+            let profesor = fila.cells[2].innerHTML;
+
+            //evaluamos el tipo de respuesta para reconstruir la fila de forma idéntica
+            if (respuesta == 1) {
+                mostrarNotificacionGlobal("Operación exitosa", "La clase ha sido cancelada correctamente.", "exito");
+                
+                //redibujamos las 5 celdas de la fila
+                fila.innerHTML = `
+                    <td>${fecha}</td>
+                    <td>${hora}</td>
+                    <td>${profesor}</td>
+                    <td><label class='estado-cancelada-tiempo'>Cancelada</label></td>
+                    <td><label style='font-weight:700; font-size: 0.7rem;'>-</label></td>
+                `;
+
+                //actualizo de forma dinamica el saldo
+                let labelSaldo = document.getElementById('saldo_alumno');
+                if (labelSaldo) {
+                    labelSaldo.innerText = parseInt(labelSaldo.innerText) + 1;
+                }
+            } else if (respuesta == 2) {
+                mostrarNotificacionGlobal("Cancelación tardía", "La clase ha sido cancelada, pero al realizarse fuera del plazo permitido, tu saldo no será devuelto.", "info");
+                
+                //redibujamos las 5 celdas con el formato de cancelación tardía
+                fila.innerHTML = `
+                    <td>${fecha}</td>
+                    <td>${hora}</td>
+                    <td>${profesor}</td>
+                    <td><label class='estado-cancelada'>Cancelada (Tarde)</label></td>
+                    <td><label style='font-weight:700; font-size: 0.7rem;'>-</label></td>
+                `;
+            }
         }
-        inicio_alumno();
-        reservaActiva();
+
+        //actualizo tambien el dashboard
+        let infoAlumno = document.getElementById('info_alumno');
+        let fechaProxima = document.getElementById('fecha');
+        let profProximo = document.getElementById('profesor');
+
+        if (infoAlumno) {
+            infoAlumno.style.display = "block";
+            infoAlumno.innerHTML = "No hay clases próximas";
+        }
+        if (fechaProxima) fechaProxima.innerHTML = "";
+        if (profProximo) profProximo.innerHTML = "";
+        
     } else {
         mostrarNotificacionGlobal("Se ha producido un error", "Error al procesar la cancelación.", "error");
     }
@@ -779,8 +837,6 @@ function cancelarClase(datos, idBoton) {
 // ============================================================
 // PANEL ADMINISTRADOR - DASHBOARD
 // ============================================================
-
-
 
 function inicio_admin() {
     $("#cargar-dashboard-admin").load("vistas/admin/principal.html", function () {
@@ -872,6 +928,7 @@ function cargarAlumno() {
     });
 }
 
+//tabla que se ve nada mas entrar a la pagina de administrador
 function pintoTablaPrincipal(datos) {
     var table = document.getElementById("tabla_alumnos_defecto");
     table.innerHTML = "";
@@ -909,9 +966,9 @@ function listado_alumnos_admin() {
     }
 
     //hago un timeout ya que estoy usando un evento oninput. Esto significa que cada vez que introduzco
-    //un caracter en la barra de busqueda, va a llamar a esta funcion, y por tanto, si el usuario que teclea
+    //un caracter en la barra de busqueda, va a llamar al PHP que a su vez llama a la BBDD, y por tanto, si el usuario que teclea
     //escribe rapido la busqueda, estaria haciendo una llamada por cada caracter, cosa que si hay miles de resultados
-    //seria muy lento. De esta forma solo aparecerán los resultados cuando pare un momento, tiempo casi imperteptible
+    //seria muy lento. De esta forma solo aparecerán los resultados cuando pare un momento. Esto se llama debounce
     timeoutBusqueda = setTimeout(function () {
         let url = "php/admin/buscar_alumno.php";
         $.post(url, {
@@ -924,6 +981,8 @@ function busquedaAlumnos(datos) {
     let contenedor = document.getElementById('resultados_busqueda');
     contenedor.innerHTML = "";
 
+    //voy guardando cada div con el alumno en la variable y al final inyecto todos directamente
+    let htmlResultado = "";
     if (datos != 0 && datos.length > 0) {
         for (let i = 0; i < datos.length; i++) {
             let nombre = capitalizar(datos[i].nombre);
@@ -932,11 +991,12 @@ function busquedaAlumnos(datos) {
             //con esto cada alumno que aparezca en la lista será un div nuevo
             //al hacer click en el, iremos a la funcion seleccionarAlumno de este alumno que estamos llamando
             //y obtendremos todos sus datos en una nueva pantalla.
-            contenedor.innerHTML += "<div class='item-resultado-busqueda' onclick='seleccionarAlumno(" + datos[i].id + ")'>" +
+            htmlResultado += "<div class='item-resultado-busqueda' onclick='seleccionarAlumno(" + datos[i].id + ")'>" +
                 "<img class='img-resultado-busqueda' src='" + imagen + "'>" +
                 "<span class='texto-resultado-busqueda'>" + nombre + " " + apellidos + "</span>" +
                 "</div>";
         }
+        contenedor.innerHTML = htmlResultado;
     } else {
         contenedor.innerHTML = "<div class='item-resultado-vacio'>No se han encontrado alumnos.</div>";
     }
@@ -1118,7 +1178,6 @@ function aprobarTeorico() {
 }
 
 function datosTeorico(datos) {
-    //aqui luego haré un boton de confirmar cambios que saldrá antes de esto.
     if (datos == 1) {
         document.getElementById('teoria_admin').innerText = "apto";
         document.getElementById('boton_aprobado').disabled = true;
@@ -1147,7 +1206,6 @@ function actualizarSaldo(operacion) {
 }
 
 function datosSaldo(datos) {
-    //aqui luego haré un boton de confirmar cambios que saldrá antes de esto.
     if (datos == 0) {
         mostrarNotificacionGlobal("Error de operación", "No se ha podido actualizar el saldo del alumno.", "error");
     } else if (datos == -1) {
@@ -1266,19 +1324,19 @@ function registroAlumno() {
 
     //RECUPERO -> los datos del formulario
     enviarFormularioAjax("formulario1", "php/admin/registrar_alumno.php", function (datos) {
-            // trato mensaje devuelto por el servidor
-            let respuesta = datos.trim();
-            if (respuesta == 1) {
-                mostrarNotificacionGlobal("Alta completada", "El nuevo alumno ha sido registrado con éxito en el sistema.", "exito");
-                // limpio cajas formulario
-                document.formulario1.reset();
-                limpio_pantalla(0, 'formulario1', ' REGISTRAR ALUMNO');
-            } else {
-                //aqui podemos tratar todos los tipos de error que se produzcan
-                mostrarNotificacionGlobal("Error en el registro", "No se ha podido dar de alta al alumno. El DNI o correo ya está registrado.");
-                limpio_pantalla(1, 'formulario1', ' REGISTRAR ALUMNO');
-            }
-        });
+        // trato mensaje devuelto por el servidor
+        let respuesta = datos.trim();
+        if (respuesta == 1) {
+            mostrarNotificacionGlobal("Alta completada", "El nuevo alumno ha sido registrado con éxito en el sistema.", "exito");
+            // limpio cajas formulario
+            document.formulario1.reset();
+            limpio_pantalla(0, 'formulario1', ' REGISTRAR ALUMNO');
+        } else {
+            //aqui podemos tratar todos los tipos de error que se produzcan
+            mostrarNotificacionGlobal("Error en el registro", "No se ha podido dar de alta al alumno. El DNI o correo ya está registrado.", "error");
+            limpio_pantalla(1, 'formulario1', ' REGISTRAR ALUMNO');
+        }
+    });
 }
 
 function limpio_pantalla(estado, id_formulario, textoBoton) {
@@ -1334,19 +1392,19 @@ function registroProfesor() {
 
     //RECUPERO -> los datos del formulario
     enviarFormularioAjax("formulario2", "php/admin/registrar_profesor.php", function (datos) {
-            // trato mensaje devuelto por el servidor
-            let respuesta = datos.trim();
-            if (respuesta == 1) {
-                mostrarNotificacionGlobal("Alta completada", "El nuevo profesor ha sido registrado con éxito en el sistema.", "exito");
-                // limpio cajas formulario
-                document.formulario2.reset();
-                limpio_pantalla(0, 'formulario2', ' REGISTRAR PROFESOR');
-            } else {
-                //aqui podemos tratar todos los tipos de error que se produzcan
-                mostrarNotificacionGlobal("Error en el registro", "No se ha podido dar de alta al profesor. Código de error: " + datos, "error");
-                limpio_pantalla(1, 'formulario2', ' REGISTRAR PROFESOR');
-            }
-        });
+        // trato mensaje devuelto por el servidor
+        let respuesta = datos.trim();
+        if (respuesta == 1) {
+            mostrarNotificacionGlobal("Alta completada", "El nuevo profesor ha sido registrado con éxito en el sistema.", "exito");
+            // limpio cajas formulario
+            document.formulario2.reset();
+            limpio_pantalla(0, 'formulario2', ' REGISTRAR PROFESOR');
+        } else {
+            //aqui podemos tratar todos los tipos de error que se produzcan
+            mostrarNotificacionGlobal("Error en el registro", "No se ha podido dar de alta al profesor. Código de error: " + datos, "error");
+            limpio_pantalla(1, 'formulario2', ' REGISTRAR PROFESOR');
+        }
+    });
 }
 
 // ============================================================
@@ -1409,7 +1467,9 @@ function cambiarVentana(ventanaPulsada, ventanaSeleccionada) {
             break;
 
         case 'password':
-            $("#cargar-dashboard-alumno").load("vistas/alumno/cambiarContrasenya.html", function () {});
+            $("#cargar-dashboard-alumno").load("vistas/alumno/cambiarContrasenya.html", function () {
+                document.getElementById('contra_actual').focus();
+            });
             break;
     }
 }

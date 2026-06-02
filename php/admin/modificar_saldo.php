@@ -12,6 +12,7 @@ $id = $_POST['elid'];
 $saldo_nuevo = $_POST['saldo_nuevo'];
 $operacion = $_POST['laoperacion'];
 
+//si paso 1 significa que es suma, por lo que no hay que comprobar nada
 if ($operacion == 1) {
     $consulta = "UPDATE alumnos 
     SET saldo_clases = saldo_clases + $saldo_nuevo\r
