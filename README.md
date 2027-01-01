@@ -6,13 +6,13 @@ A comprehensive management software designed for driving schools. Built with a c
 
 ---
 
-## 🚀 Demo & Documentation
-- 🔗 **Live Demo:** [GestDrive App](https://juanvalentin.alwaysdata.net/50/)
-- 📄 **Technical Architecture:** For an in-depth look at user flows, database triggers, and functional requirements, read the [Detailed Documentation (PDF)](./docs/Diseño%20de%20la%20aplicación%20WEB%20-%20Juan%20Valentín%20Marcos%20Argandoña.pdf).
+## Demo & Documentation
+- **Live Demo:** [GestDrive App](https://juanvalentin.alwaysdata.net/50/)
+- **Technical Architecture:** For an in-depth look at user flows, database triggers, and functional requirements, read the [Detailed Documentation (PDF)](./docs/Diseño%20de%20la%20aplicación%20WEB%20-%20Juan%20Valentín%20Marcos%20Argandoña.pdf).
 
 ---
 
-## 📸 System Views
+## System Views
 
 | 1. Admin Dashboard | 2. Student Profile (Admin View) |
 | :---: | :---: |
@@ -22,7 +22,7 @@ A comprehensive management software designed for driving schools. Built with a c
 
 ---
 
-## 🧠 Core Technical Features
+## Core Technical Features
 
 - **SPA Architecture & Client-Side Rendering (CSR):** The frontend is completely decoupled. The DOM is dynamically built using native JavaScript by iterating over the data received from the server, ensuring smooth navigation without full-page reloads.
 - **RESTful API Development (PHP):** Backend logic structured into independent *endpoints* that return strict responses in JSON format (`application/json`) with token-based session validation.
@@ -32,7 +32,7 @@ A comprehensive management software designed for driving schools. Built with a c
 
 ---
 
-## 💾 Database Architecture
+## Database Architecture
 
 The core business logic is managed directly at the database level to ensure data integrity:
 
@@ -44,24 +44,44 @@ The core business logic is managed directly at the database level to ensure data
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Layer | Technology |
 |-------|-----------|
 | Frontend | HTML5, CSS3, Vanilla JS, jQuery (AJAX) |
 | Backend (API) | PHP 8 |
-| Database | MySQL (AlwaysData) |
+| Database | MySQL 8 |
 | Version Control| Git & GitHub |
+| Infrastructure | Docker, Docker Compose, Caddy (Oracle Cloud VPS) |
 
 ---
 
-## ⚙️ Local Setup
+## Installation & Deployment
 
-1. Clone the repository: `git clone https://github.com/jvmarcos-dev/GestDrive.git`
-2. Set up a local server (XAMPP, WAMP, or Docker).
-3. Import `db/gestdrive.sql` into your PHPMyAdmin.
-4. Rename the `ficheros/conexion.example.php` file to `ficheros/conexion.php` and configure your credentials.
-5. Open `localhost` in your browser.
+### Option A — Docker (Recommended)
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/jvmarcos-dev/GestDrive.git
+   cd GestDrive
+   ```
+2. Create your environment file from the template and set your own passwords:
+   ```bash
+   cp .env.example .env
+   ```
+3. Create the shared reverse-proxy network (only needed the first time):
+   ```bash
+   docker network create web
+   ```
+4. Build and start the containers (PHP 8.3 + Apache & MySQL 8 with automatic SQL import):
+   ```bash
+   docker compose up -d --build
+   ```
+
+### Option B — Local Server (XAMPP / WAMP)
+1. Clone the repository into your local web directory (`htdocs` / `www`).
+2. Create a database named `juanvalentin_gestdrive` and import `db/gestdrive.sql` via phpMyAdmin.
+3. Copy `ficheros/conexion.example.php` to `ficheros/conexion.php` and fill in your credentials.
+4. Open `http://localhost` in your browser.
 
 **Test Credentials:**
 - Administrator: `00000000a` / `1234`
@@ -69,7 +89,7 @@ The core business logic is managed directly at the database level to ensure data
 
 ---
 
-## 👤 Author
+## Author
 
 **Juan Valentín Marcos Argandoña**
 

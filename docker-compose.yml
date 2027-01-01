@@ -1,0 +1,60 @@
+services:
+  web:
+    build: .
+    container_name: gestdrive-web
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Madrid
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+    volumes:
+      - gestdrive_uploads:/var/www/html/imagenes/usuarios
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal
+      - web
+
+  db:
+    image: mysql:8.0
+    container_name: gestdrive-db
+    restart: unless-stopped
+    command: --log-bin-trust-function-creators=1
+    environment:
+      TZ: Europe/Madrid
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - gestdrive_db:/var/lib/mysql
+      - ./db/gestdrive.sql:/docker-entrypoint-initdb.d/01-gestdrive.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "root",
+          "-p${DB_ROOT_PASS}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - internal
+
+volumes:
+  gestdrive_db:
+  gestdrive_uploads:
+
+networks:
+  internal:
+  web:
+    external: true

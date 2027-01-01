@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.example
+README.md
+README.es.md
+docs/
+db/
+Dockerfile
+docker-compose.yml
+ficheros/conexion.php

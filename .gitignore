@@ -1,5 +1,7 @@
 **/conexion.php
 .vscode/
+.env
+mockups/
 fiveserver.config.js
 .DS_Store
 Thumbs.db

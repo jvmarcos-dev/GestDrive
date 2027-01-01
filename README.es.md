@@ -6,13 +6,13 @@ Un software de gestión completo diseñado para autoescuelas. Construido con una
 
 ---
 
-## 🚀 Demo y Documentación
-- 🔗 **Demo en Vivo:** [GestDrive App](https://juanvalentin.alwaysdata.net/50/)
-- 📄 **Arquitectura Técnica:** Para un análisis en profundidad de los flujos de usuario, triggers de base de datos y requisitos funcionales, lee la [Documentación Detallada (PDF)](./docs/Diseño%20de%20la%20aplicación%20WEB%20-%20Juan%20Valentín%20Marcos%20Argandoña.pdf).
+## Demo y Documentación
+- **Demo en Vivo:** [GestDrive App](https://juanvalentin.alwaysdata.net/50/)
+- **Arquitectura Técnica:** Para un análisis en profundidad de los flujos de usuario, triggers de base de datos y requisitos funcionales, lee la [Documentación Detallada (PDF)](./docs/Diseño%20de%20la%20aplicación%20WEB%20-%20Juan%20Valentín%20Marcos%20Argandoña.pdf).
 
 ---
 
-## 📸 Vistas del Sistema
+## Vistas del Sistema
 
 | 1. Dashboard del Administrador | 2. Ficha de Alumno (Vista Admin) |
 | :---: | :---: |
@@ -22,7 +22,7 @@ Un software de gestión completo diseñado para autoescuelas. Construido con una
 
 ---
 
-## 🧠 Características Técnicas Principales
+## Características Técnicas Principales
 
 - **Arquitectura SPA & Client-Side Rendering (CSR):** El frontend está completamente desacoplado. El DOM se construye de forma dinámica mediante JavaScript nativo iterando sobre los datos recibidos del servidor, garantizando una navegación fluida sin recargas de página.
 - **Desarrollo de API RESTful (PHP):** Lógica de backend estructurada en *endpoints* independientes que devuelven respuestas estrictas en formato JSON (`application/json`) con validación de sesión por tokens.
@@ -32,7 +32,7 @@ Un software de gestión completo diseñado para autoescuelas. Construido con una
 
 ---
 
-## 💾 Arquitectura de Base de Datos
+## Arquitectura de Base de Datos
 
 La lógica de negocio principal se gestiona directamente en la base de datos para garantizar la integridad de los datos:
 
@@ -44,7 +44,7 @@ La lógica de negocio principal se gestiona directamente en la base de datos par
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 | Capa | Tecnología |
 |-------|-----------|
@@ -52,16 +52,36 @@ La lógica de negocio principal se gestiona directamente en la base de datos par
 | Backend (API) | PHP 8 |
 | Base de Datos | MySQL (AlwaysData) |
 | Control de Versiones| Git y GitHub |
+| Infraestructura | Docker, Docker Compose, Caddy (Oracle Cloud VPS) |
 
 ---
 
-## ⚙️ Instalación Local
+## Instalación y Despliegue
 
-1. Clona el repositorio: `git clone https://github.com/jvmarcos-dev/GestDrive.git`
-2. Prepara tu servidor local (XAMPP, WAMP o Docker).
-3. Importa `db/gestdrive.sql` en tu PHPMyAdmin.
-4. Renombra el archivo `ficheros/conexion.example.php` a `ficheros/conexion.php` y configura tus credenciales.
-5. Abre `localhost` en tu navegador.
+### Opción A — Docker (Recomendado)
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/jvmarcos-dev/GestDrive.git
+   cd GestDrive
+   ```
+2. Crea tu archivo de variables de entorno a partir de la plantilla y pon tus propias contraseñas:
+   ```bash
+   cp .env.example .env
+   ```
+3. Crea la red compartida para el reverse proxy (solo la primera vez):
+   ```bash
+   docker network create web
+   ```
+4. Construye y levanta los contenedores (PHP 8.3 + Apache y MySQL 8 con importación automática del SQL):
+   ```bash
+   docker compose up -d --build
+   ```
+
+### Opción B — Servidor Local (XAMPP / WAMP)
+1. Clona el repositorio en tu carpeta web local (`htdocs` / `www`).
+2. Crea una base de datos llamada `juanvalentin_gestdrive` e importa `db/gestdrive.sql` desde phpMyAdmin.
+3. Copia `ficheros/conexion.example.php` a `ficheros/conexion.php` y configura tus credenciales.
+4. Abre `http://localhost` en tu navegador.
 
 **Credenciales de Prueba:**
 - Administrador: `00000000a` / `1234`
@@ -69,9 +89,9 @@ La lógica de negocio principal se gestiona directamente en la base de datos par
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Juan Valentín Marcos Argandoña**
 
-- LinkedIn: [Juan Valentín Marcos Argandoña](linkedin.com/in/juan-valentin-marcos-argandoña)
+- LinkedIn: [Juan Valentín Marcos Argandoña](https://www.linkedin.com/in/juan-valentin-marcos-argando%C3%B1a/)
 - GitHub: [@jvmarcos-dev](https://github.com/jvmarcos-dev)

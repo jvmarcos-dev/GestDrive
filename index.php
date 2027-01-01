@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GestDrive - Dev</title>
+    <title>GestDrive</title>
     <link href="ficheros/login.css" rel="stylesheet">
     <link href="ficheros/alumno.css" rel="stylesheet">
     <link href="ficheros/admin.css" rel="stylesheet">
@@ -14,6 +15,7 @@
     <script type="text/javascript" src="ficheros/script.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 </head>
+
 <body onload="inicio();">
     <div id="lacaja" class="contenedor2">
     </div>
@@ -29,4 +31,5 @@
         <div id="notificacion_progreso" class="notificacion-progreso"></div>
     </div>
 </body>
+
 </html>
