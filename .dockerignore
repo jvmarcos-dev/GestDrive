@@ -8,4 +8,5 @@ docs/
 db/
 Dockerfile
 docker-compose.yml
+.github/
 ficheros/conexion.php
